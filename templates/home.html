@@ -1,0 +1,191 @@
+{% extends "layout.html" %}
+
+{% block title %}Início - Animação Como Recurso para Sistemas Multimídia{% endblock %}
+
+{% block content %}
+
+<div class="card card-hero mt-6">
+    <div class="card-header">
+        <h1 class="card-title">🎬 Sistema Educacional: {{ theme }}</h1>
+        <p class="card-description">A animação é o resultado da integração de múltiplas mídias. Explore cada tipo e descubra como elas se combinam para criar experiências animadas incríveis!</p>
+    </div>
+    <div class="card-content">
+        <form method="GET" action="{{ url_for('quiz') }}">
+            <button type="submit" class="btn btn-accent btn-xl btn-full">
+                Iniciar QUIZ Interativo (5 Perguntas Sorteadas)
+            </button>
+        </form>
+    </div>
+</div>
+
+<section class="media-grid mt-8">
+
+<!-- 1 - IMAGEM MATRICIAL -->
+<a href="{{ url_for('media_detail', media_type='raster') }}" style="text-decoration:none; color:inherit;">
+<article class="card" style="cursor:pointer; transition:var(--transition-slow);">
+  <div class="card-content">
+    <h3 class="card-title">1️⃣ Imagem Matricial (Raster)</h3>
+    <p class="card-description">Fotografia Digital - Base da Animação</p>
+    
+    <img src="{{ url_for('static', filename='files/Screenshot 2025-12-01 225604.png') }}" 
+         alt="Imagem Matricial" 
+         style="width:100%; height:12rem; object-fit:cover; border-radius:var(--radius);">
+    
+    <div style="margin-top:1rem; padding:1rem; background-color:#f0f4f8; border-radius:var(--radius); border-left:4px solid var(--primary);">
+      
+      <p style="font-size:0.85rem; color:var(--primary); margin:0.5rem 0 0 0; font-weight:bold;">
+        🎨 <strong>Na Animação:</strong> Cada frame (quadro) de uma animação é uma imagem matricial. Quando reproduzidas em sequência rápida (24-60 fps), criam a ilusão de movimento!
+      </p>
+      <p style="font-size:0.8rem; color:var(--primary); margin:0.75rem 0 0 0; text-decoration:underline;">
+        → Clique para saber mais detalhes
+      </p>
+    </div>
+  </div>
+</article>
+</a>
+
+<!-- 2 - IMAGEM VETORIAL -->
+<a href="{{ url_for('media_detail', media_type='vector') }}" style="text-decoration:none; color:inherit;">
+<article class="card" style="cursor:pointer; transition:var(--transition-slow);">
+  <div class="card-content">
+    <h3 class="card-title">2️⃣ Imagem Vetorial (Vector)</h3>
+    <p class="card-description">Desenho Escalável - Animação Fluida</p>
+    
+    <img src="{{ url_for('static', filename='files/WhatsApp Image 2025-12-01 at 23.40.11.jpeg') }}" 
+         alt="Imagem Vetorial" 
+         style="width:100%; height:12rem; object-fit:cover; border-radius:var(--radius);">
+    
+    <div style="margin-top:1rem; padding:1rem; background-color:#f0f8f4; border-radius:var(--radius); border-left:4px solid var(--success);">
+      
+      <p style="font-size:0.85rem; color:var(--success); margin:0.5rem 0 0 0; font-weight:bold;">
+        🎬 <strong>Na Animação:</strong> Animação vetorial 2D é construída quadro a quadro com objetos que se transformam. Usada em cartoons, motion graphics e interfaces animadas!
+      </p>
+      <p style="font-size:0.8rem; color:var(--success); margin:0.75rem 0 0 0; text-decoration:underline;">
+        → Clique para saber mais detalhes
+      </p>
+    </div>
+  </div>
+</article>
+</a>
+
+<!-- 3 - ÁUDIO DIGITALIZADO -->
+<a href="{{ url_for('media_detail', media_type='audio') }}" style="text-decoration:none; color:inherit;">
+<article class="card" style="cursor:pointer; transition:var(--transition-slow);">
+  <div class="card-content">
+    <h3 class="card-title">3️⃣ Áudio Digitalizado</h3>
+    <p class="card-description">Som Digital - Sincronização Perfeita</p>
+    
+    <audio controls style="width:100%; border-radius:var(--radius);">
+      <source src="{{ url_for('static', filename='files/AUD-20251201-WA0242.aac') }}" type="audio/aac">
+      Seu navegador não suporta o elemento de áudio.
+    </audio>
+    
+    <div style="margin-top:1rem; padding:1rem; background-color:#fff9f0; border-radius:var(--radius); border-left:4px solid var(--accent);">
+      
+      <p style="font-size:0.85rem; color:#d97706; margin:0.5rem 0 0 0; font-weight:bold;">
+        🔊 <strong>Na Animação:</strong> A sincronização áudio-visual é essencial! O som acompanha cada movimento, expressão e ação dos personagens animados. Sem áudio, a animação perde impacto!
+      </p>
+      <p style="font-size:0.8rem; color:#d97706; margin:0.75rem 0 0 0; text-decoration:underline;">
+        → Clique para saber mais detalhes
+      </p>
+    </div>
+  </div>
+</article>
+</a>
+
+<!-- 4 - MÚSICA MIDI -->
+<a href="{{ url_for('media_detail', media_type='midi') }}" style="text-decoration:none; color:inherit;">
+<article class="card" style="cursor:pointer; transition:var(--transition-slow);">
+  <div class="card-content">
+    <h3 class="card-title">4️⃣ Música (MIDI Convertida)</h3>
+    <p class="card-description">Sintetização Musical - Trilha Sonora</p>
+
+    <audio controls style="width:100%; border-radius:var(--radius);">
+      <source src="{{ url_for('static', filename='files/Lieder_ohne_Worte_Book1_op1_n1_Mendelsonn.mp3') }}" type="audio/mpeg">
+      Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <div style="margin-top:1rem; padding:1rem; background-color:#f8f0ff; border-radius:var(--radius); border-left:4px solid #9333ea;">
+      
+      <p style="font-size:0.85rem; color:#7c3aed; margin:0.5rem 0 0 0; font-weight:bold;">
+        🎵 <strong>Na Animação:</strong> A música estabelece o tom emocional da cena! Em filmes, jogos e apresentações, a trilha sonora sincronizada amplifica o impacto visual e guia a emoção do espectador!
+      </p>
+      <p style="font-size:0.8rem; color:#7c3aed; margin:0.75rem 0 0 0; text-decoration:underline;">
+        → Clique para saber mais detalhes
+      </p>
+    </div>
+  </div>
+</article>
+</a>
+
+<!-- 5 - VÍDEO DIGITAL -->
+<a href="{{ url_for('media_detail', media_type='video') }}" style="text-decoration:none; color:inherit;">
+<article class="card" style="cursor:pointer; transition:var(--transition-slow);">
+  <div class="card-content">
+    <h3 class="card-title">5️⃣ Vídeo Digital</h3>
+    <p class="card-description">Sequência de Frames - Animação Contínua</p>
+
+    <video controls style="width:100%; height:12rem; border-radius:var(--radius); background:#000;">
+      <source src="{{ url_for('static', filename='files/22-23-40.mp4') }}" type="video/mp4">
+      Seu navegador não suporta o elemento de vídeo.
+    </video>
+
+    <div style="margin-top:1rem; padding:1rem; background-color:#f0f4ff; border-radius:var(--radius); border-left:4px solid #2563eb;">
+      <p style="font-size:0.85rem; color:#2563eb; margin:0.5rem 0 0 0; font-weight:bold;">
+        🎥 <strong>Na Animação:</strong> Vídeo é animação em sua forma FINAL! Combina imagens, áudio e efeitos. É o resultado da integração de todas as mídias anteriores em uma experiência audiovisual completa!
+      </p>
+      <p style="font-size:0.8rem; color:#2563eb; margin:0.75rem 0 0 0; text-decoration:underline;">
+        → Clique para saber mais detalhes
+      </p>
+    </div>
+  </div>
+</article>
+</a>
+
+<!-- 6 - ANIMAÇÃO GIF -->
+<a href="{{ url_for('media_detail', media_type='gif') }}" style="text-decoration:none; color:inherit;">
+<article class="card" style="cursor:pointer; transition:var(--transition-slow);">
+  <div class="card-content">
+    <h3 class="card-title">6️⃣ Animação (GIF)</h3>
+    <p class="card-description">Imagem Animada - Movimento Simples</p>
+    
+    <img src="{{ url_for('static', filename='files/robocop.gif') }}" 
+         alt="Animação de Movimento" 
+         style="width:100%; height:12rem; object-fit:cover; border-radius:var(--radius);">
+    
+    <div style="margin-top:1rem; padding:1rem; background-color:#ffe6f0; border-radius:var(--radius); border-left:4px solid var(--destructive);">
+    
+      <p style="font-size:0.85rem; color:#dc2626; margin:0.5rem 0 0 0; font-weight:bold;">
+        ⚡ <strong>Na Animação:</strong> GIF é a forma MAIS SIMPLES de animação! Cada quadro é uma imagem matricial. Quando reproduzidos em sequência, criam movimento. É o conceito fundamental de TODA animação digital!
+      </p>
+      <p style="font-size:0.8rem; color:#dc2626; margin:0.75rem 0 0 0; text-decoration:underline;">
+        → Clique para saber mais detalhes
+      </p>
+    </div>
+  </div>
+</article>
+</a>
+
+</section>
+
+<!-- SEÇÃO EXPLICATIVA DE INTEGRAÇÃO -->
+<div class="card mt-8" style="background: linear-gradient(135deg, #f0f4f8 0%, #f8f0ff 100%); border-left: 6px solid var(--primary);">
+  <div class="card-content">
+    <h2 class="card-title" style="color:var(--primary); text-align:center;">🎨 Como Tudo Se Integra: O Ciclo da Animação</h2>
+    <p style="font-size:1rem; color:var(--card-foreground); margin:1rem 0; line-height:1.8; text-align:justify;">
+      <strong>A animação é um recurso multimídia</strong> que integra todas essas mídias em uma experiência coesa:
+    </p>
+    <ol style="font-size:0.95rem; color:var(--card-foreground); line-height:2; padding-left:1.5rem;">
+      <li><strong>🖼️ Imagens Matriciais/Vetoriais</strong> formam cada quadro (frame)</li>
+      <li><strong>⏱️ Sequenciamento Rápido</strong> (24-60 fps) cria a ilusão de movimento</li>
+      <li><strong>🔊 Áudio Digital + Música</strong> sincronizam com a ação visual</li>
+      <li><strong>📹 Vídeo Digital</strong> é o formato final que integra tudo</li>
+      <li><strong>💾 GIF</strong> é o exemplo mais simples desse conceito</li>
+    </ol>
+    <p style="font-size:0.95rem; color:var(--primary); margin:1rem 0 0 0; font-weight:bold; text-align:center;">
+      ✨ A animação é a arte de contar histórias através do movimento sincronizado de imagens e som! ✨
+    </p>
+  </div>
+</div>
+
+{% endblock %}

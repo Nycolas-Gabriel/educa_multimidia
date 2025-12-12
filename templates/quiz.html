@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz - Teste seu Conhecimento{% endblock %}
+
+{% block content %}
+
+<div class="card mt-6">
+    <div class="card-header">
+        <h1 class="card-title">Quiz Interativo: Animação para Sistemas Multimídia</h1>
+        <p class="card-description">Pergunta {{ question_num }} de {{ total }}</p>
+    </div>
+    <div class="card-content">
+        <form method="POST" action="{{ url_for('quiz_answer') }}">
+            <div class="quiz-question">
+                <p class="quiz-question-text">{{ question.question }}</p>
+
+                <div class="quiz-options">
+                    {% for option in question.options %}
+                    <label class="quiz-option">
+                        <input type="radio" name="answer" value="{{ loop.index0 }}" required>
+                        <span>{{ option }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary btn-full">
+                    {% if question_num < total %}
+                        Próxima Pergunta
+                    {% else %}
+                        Finalizar Quiz
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

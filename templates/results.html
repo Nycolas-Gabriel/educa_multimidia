@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}Resultados do Quiz{% endblock %}
+
+{% block content %}
+
+<div class="mt-6">
+    <div class="card">
+        <div class="card-header text-center">
+            <h1 class="card-title">Resultado do Quiz</h1>
+            <p class="card-description">Você acertou <strong>{{ correct }}</strong> de <strong>{{ total }}</strong> perguntas.</p>
+
+            <div class="result-score {% if score >= 70 %}success{% elif score >= 40 %}warning{% else %}error{% endif %}">
+                <span>{{ score|round|int }}%</span>
+            </div>
+
+            <div class="mt-4">
+                <a href="{{ url_for('home') }}" class="btn btn-primary">Voltar à Home</a>
+                <a href="{{ url_for('quiz') }}" class="btn btn-accent" style="margin-left:1rem;">Tentar Novamente</a>
+            </div>
+        </div>
+
+        <div class="card-content">
+            <h2 class="card-title">Revisão Detalhada</h2>
+            <div>
+                {% for question in questions %}
+                <div class="result-item {% if question.correct == answers[loop.index0] %}correct{% else %}incorrect{% endif %}">
+                    <div class="result-item-question">{{ loop.index }}. {{ question.question }}</div>
+                    <div class="result-item-answer">
+                        Sua Resposta: <span class="user-answer">{{ question.options[answers[loop.index0]] }}</span>
+                    </div>
+                    <div class="result-item-correct">
+                        Resposta Correta: <span class="correct-answer">{{ question.options[question.correct] }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

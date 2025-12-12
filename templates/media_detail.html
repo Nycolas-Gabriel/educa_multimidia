@@ -1,0 +1,533 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ title }} - Detalhes{% endblock %}
+
+{% block content %}
+
+<div class="container">
+  <a href="{{ url_for('home') }}" class="btn btn-outline btn-sm" style="margin-bottom:1.5rem;">
+    ← Voltar para Home
+  </a>
+
+  <!-- Conteúdo Dinâmico por Tipo de Mídia -->
+
+  <!-- Substitua apenas a seção de raster -->
+
+  {% if media_type == 'raster' %}
+  <div class="card mt-6">
+    <div class="card-header">
+      <h1 class="card-title">🖼️ Imagem Matricial (Raster)</h1>
+      <p class="card-description">Fotografia Digital - Base da Animação</p>
+    </div>
+    <div class="card-content">
+      <img src="{{ url_for('static', filename='files/Screenshot 2025-12-01 225604.png') }}" 
+           alt="Imagem Matricial" 
+           style="width:100%; max-height:400px; object-fit:cover; border-radius:var(--radius); margin-bottom:1.5rem;">
+      
+      <h2>O que é uma Imagem Matricial?</h2>
+      <p>Uma imagem matricial (ou raster) é composta por uma grade retangular de pixels (picture elements). Cada pixel é um ponto colorido que, quando combinados, formam a imagem completa. É como um mosaico onde cada peça (pixel) tem uma cor específica.</p>
+
+      <!-- Segunda Imagem -->
+      <img src="{{ url_for('static', filename='files/IMG_5356.jpeg') }}" 
+           alt="Exemplo Adicional" 
+           style="width:100%; max-height:500px; object-fit:cover; border-radius:var(--radius); margin:1.5rem 0; border:2px solid var(--primary);">
+
+      <h3 style="margin-top:1.5rem;">Características Principais:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Resolução:</strong> Definida em pixels (ex: 1920x1080)</li>
+        <li><strong>Escalabilidade:</strong> Perde qualidade ao ampliar muito</li>
+        <li><strong>Profundidade de Cor:</strong> Determina quantas cores pode ter (8-bit, 16-bit, 24-bit, etc.)</li>
+        <li><strong>Taxa de Compressão:</strong> Pode ser com ou sem perda de dados</li>
+        <li><strong>Tamanho de Arquivo:</strong> Geralmente maior que vetorial</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem;">Formatos Comuns:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Formato</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Descrição</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Uso</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>PNG</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Sem perda, suporta transparência</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Web, design</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>JPEG</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Com perda, ideal para fotos</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Fotografias, web</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>BMP</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Sem perda, sem compressão</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Windows, arquivo</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>GIF</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Até 256 cores, suporta animação</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Animações web</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Na Animação:</h3>
+      <div style="background-color:var(--primary-light); padding:1.5rem; border-radius:var(--radius); border-left:4px solid var(--primary); margin-top:1rem;">
+        <p style="margin:0;">Cada frame (quadro) de uma animação é uma imagem matricial. Quando reproduzidas em sequência rápida (24-60 fps), criam a ilusão de movimento. Por exemplo, um filme é composto por 24 imagens matriciais por segundo!</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Processo de Digitalização:</h3>
+      <ol style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Amostragem:</strong> A imagem original é dividida em uma grade de pixels</li>
+        <li><strong>Quantização:</strong> Cada pixel recebe uma cor do espaço de cores disponível</li>
+        <li><strong>Codificação:</strong> Os dados são armazenados em um formato específico (PNG, JPEG, etc.)</li>
+      </ol>
+
+      <h3 style="margin-top:1.5rem;">Aplicações Práticas:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>📸 Fotografias digitais</li>
+        <li>📺 Quadros de vídeo</li>
+        <li>🎨 Capas de livros e revistas</li>
+        <li>🌐 Gráficos web</li>
+        <li>🎬 Frames de filmes e animações</li>
+      </ul>
+    </div>
+  </div>
+
+  {% elif media_type == 'vector' %}
+  <div class="card mt-6">
+    <div class="card-header">
+      <h1 class="card-title">✏️ Imagem Vetorial (Vector Graphics)</h1>
+      <p class="card-description">Desenho Escalável - Animação Fluida</p>
+    </div>
+    <div class="card-content">
+      <img src="{{ url_for('static', filename='files/WhatsApp Image 2025-12-01 at 23.40.11.jpeg') }}" 
+           alt="Imagem Vetorial" 
+           style="width:100%; max-height:400px; object-fit:cover; border-radius:var(--radius); margin-bottom:1.5rem;">
+      
+      <h2>O que é uma Imagem Vetorial?</h2>
+      <p>Uma imagem vetorial é composta por formas geométricas matemáticas (pontos, linhas, curvas e polígonos). Em vez de armazenar pixels, armazena instruções matemáticas sobre como desenhar essas formas. Isso permite que seja redimensionada infinitamente sem perder qualidade!</p>
+
+      <h3 style="margin-top:1.5rem;">Características Principais:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Escalabilidade:</strong> Pode ser ampliada ou reduzida sem perda de qualidade</li>
+        <li><strong>Definição Matemática:</strong> Usa equações para descrever as formas</li>
+        <li><strong>Tamanho Pequeno:</strong> Arquivo geralmente menor que raster</li>
+        <li><strong>Precisão:</strong> Ideal para trabalhos com precisão geométrica</li>
+        <li><strong>Editabilidade:</strong> Fácil de editar cada elemento individualmente</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem;">Formatos Comuns:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Formato</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Descrição</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Software</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>SVG</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Escalable Vector Graphics (web nativo)</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Qualquer editor, browsers</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>AI</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Adobe Illustrator</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Adobe Illustrator</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>EPS</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Encapsulated PostScript</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Profissional print</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>PDF</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Portable Document Format</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Universal</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Raster vs. Vetorial:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Aspecto</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Raster</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Vetorial</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Escalabilidade</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Perde qualidade</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Sem perda</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Tamanho</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Geralmente maior</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Geralmente menor</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Detalhes</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Fotos complexas</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Formas simples e precisas</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Na Animação:</h3>
+      <div style="background-color:var(--success-light); padding:1.5rem; border-radius:var(--radius); border-left:4px solid var(--success); margin-top:1rem;">
+        <p style="margin:0;">Animação vetorial 2D é construída quadro a quadro com objetos que se transformam. Cada objeto (círculo, retângulo, linha) pode ser animado individualmente. Usada em cartoons (Cartoon Network), motion graphics (Adobe Animate) e interfaces animadas!</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Aplicações Práticas:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>🎨 Logos e identidade visual</li>
+        <li>📱 Ícones de apps</li>
+        <li>🎬 Animações cartoon</li>
+        <li>📊 Gráficos e diagramas</li>
+        <li>✍️ Ilustrações e desenhos</li>
+      </ul>
+    </div>
+  </div>
+
+  {% elif media_type == 'audio' %}
+  <div class="card mt-6">
+    <div class="card-header">
+      <h1 class="card-title">🔊 Áudio Digitalizado</h1>
+      <p class="card-description">Som Digital - Sincronização Perfeita</p>
+    </div>
+    <div class="card-content">
+      <audio controls style="width:100%; border-radius:var(--radius); margin-bottom:1.5rem;">
+        <source src="{{ url_for('static', filename='files/AUD-20251201-WA0242.aac') }}" type="audio/aac">
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
+      
+      <h2>O que é Áudio Digitalizado?</h2>
+      <p>Áudio digital é som convertido em dados numéricos através de um processo chamado amostragem. O computador "coleta" o som em intervalos regulares e converte cada amostra em um número. Quanto mais frequentes as amostras, melhor a qualidade do áudio!</p>
+
+      <h3 style="margin-top:1.5rem;">Processo de Digitalização:</h3>
+      <ol style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Amostragem:</strong> Coleta do valor do som em intervalos regulares (medida em Hz)</li>
+        <li><strong>Quantização:</strong> Conversão do valor para um número finito de bits</li>
+        <li><strong>Codificação:</strong> Armazenamento em um formato específico (MP3, AAC, WAV, etc.)</li>
+      </ol>
+
+      <h3 style="margin-top:1.5rem;">Parâmetros Importantes:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Taxa de Amostragem (Sample Rate):</strong> Medida em Hz (Hz = amostras por segundo)
+          <ul style="margin-top:0.5rem;">
+            <li>44.1 kHz - Qualidade CD</li>
+            <li>48 kHz - Qualidade profissional</li>
+            <li>96 kHz - Qualidade estúdio premium</li>
+            <li>192 kHz - Qualidade máxima</li>
+          </ul>
+        </li>
+        <li style="margin-top:0.75rem;"><strong>Profundidade de Bits (Bit Depth):</strong> Determina a precisão de cada amostra
+          <ul style="margin-top:0.5rem;">
+            <li>8-bit - Qualidade básica</li>
+            <li>16-bit - Qualidade CD</li>
+            <li>24-bit - Qualidade profissional</li>
+          </ul>
+        </li>
+        <li style="margin-top:0.75rem;"><strong>Canais:</strong> Mono (1), Estéreo (2), Surround (5.1, 7.1)</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem;">Formatos Comuns:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Formato</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Compressão</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Uso</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>MP3</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Com perda</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Streaming, web</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>AAC</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Com perda</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">iTunes, smartphones</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>WAV</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Sem perda</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Profissional, estúdio</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>OGG</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Com perda</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Web aberto</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Na Animação:</h3>
+      <div style="background-color:var(--accent-light); padding:1.5rem; border-radius:var(--radius); border-left:4px solid var(--accent); margin-top:1rem;">
+        <p style="margin:0;">A sincronização áudio-visual é ESSENCIAL em animação! O som acompanha cada movimento, expressão e ação dos personagens. Sem áudio, a animação perde impacto emocional. Em filmes de animação, primeiro grava-se o áudio, depois anima-se para sincronizar com a fala!</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Aplicações Práticas:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>🎵 Música de fundo em vídeos</li>
+        <li>🗣️ Narração e dublagem</li>
+        <li>🎬 Efeitos sonoros em animação</li>
+        <li>📻 Podcasts e rádio digital</li>
+        <li>🎮 Áudio em jogos</li>
+      </ul>
+    </div>
+  </div>
+
+  {% elif media_type == 'midi' %}
+  <div class="card mt-6">
+    <div class="card-header">
+      <h1 class="card-title">🎵 MIDI (Musical Instrument Digital Interface)</h1>
+      <p class="card-description">Sintetização Musical - Trilha Sonora</p>
+    </div>
+    <div class="card-content">
+      <audio controls style="width:100%; border-radius:var(--radius); margin-bottom:1.5rem;">
+        <source src="{{ url_for('static', filename='files/Lieder_ohne_Worte_Book1_op1_n1_Mendelsonn.mp3') }}" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
+      
+      <h2>O que é MIDI?</h2>
+      <p>MIDI não é áudio! É um protocolo de comunicação que descreve eventos musicais (notas, duração, velocidade). Em vez de armazenar ondas de som, armazena "instruções" sobre quais notas tocar e quando tocar. É como uma partitura digital!</p>
+
+      <h3 style="margin-top:1.5rem;">Conceitos Básicos:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Note On/Off:</strong> Qual nota é tocada e quando para</li>
+        <li><strong>Velocity:</strong> Intensidade da nota (mais forte ou fraco)</li>
+        <li><strong>Channel:</strong> Qual instrumento toca a nota</li>
+        <li><strong>Program Change:</strong> Muda o instrumento</li>
+        <li><strong>Control Change:</strong> Ajusta parâmetros como volume, pan, reverb</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem;">MIDI vs. Áudio Digital:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Aspecto</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">MIDI</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Áudio Digital</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>O que armazena</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Instruções (notas)</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Ondas sonoras</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Tamanho</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Muito pequeno (KB)</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Grande (MB)</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Editabilidade</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Fácil editar notas</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Difícil editar</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Qualidade</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Depende do sintetizador</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Fixa</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Compatibilidade Web:</h3>
+      <div style="background-color:var(--destructive-light); padding:1.5rem; border-radius:var(--radius); border-left:4px solid var(--destructive); margin-top:1rem;">
+        <p style="margin:0;"><strong>⚠️ Problema:</strong> Navegadores modernos NÃO suportam reprodução nativa de arquivos MIDI (.mid) no elemento &lt;audio&gt;. Por isso, convertemos para MP3 (que é compatível universalmente).</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Na Animação:</h3>
+      <div style="background-color:#f8f0ff; padding:1.5rem; border-radius:var(--radius); border-left:4px solid #9333ea; margin-top:1rem;">
+        <p style="margin:0;">A música estabelece o tom emocional da cena! Em filmes, jogos e apresentações, a trilha sonora sincronizada amplifica o impacto visual e guia a emoção do espectador. Compositores usam MIDI para criar e editar a música antes de renderizar como áudio final.</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Aplicações Práticas:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>🎹 Produção musical</li>
+        <li>🎬 Trilhas sonoras de filmes</li>
+        <li>🎮 Música em jogos</li>
+        <li>🎼 Composição assistida</li>
+        <li>🎧 Edição e mixagem</li>
+      </ul>
+    </div>
+  </div>
+
+    {% elif media_type == 'video' %}
+  <div class="card mt-6">
+    <div class="card-header">
+      <h1 class="card-title">🎥 Vídeo Digital</h1>
+      <p class="card-description">Sequência de Frames - Animação Contínua</p>
+    </div>
+    <div class="card-content">
+      <video controls style="width:100%; max-height:400px; border-radius:var(--radius); background:#000; margin-bottom:1.5rem;">
+        <source src="{{ url_for('static', filename='files/22-23-40.mp4') }}" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+      </video>
+      
+      <h2>O que é Vídeo Digital?</h2>
+      <p>Vídeo digital é uma sequência de imagens (frames) em movimento rápido (geralmente 24-60 fps) combinadas com áudio. É a integração de múltiplas mídias em uma única experiência audiovisual completa!</p>
+
+      <!-- Segundo Vídeo -->
+      <video controls style="width:100%; max-height:400px; border-radius:var(--radius); background:#000; margin:1.5rem 0; border:2px solid var(--primary);">
+        <source src="{{ url_for('static', filename='files/IMG_5355.mp4') }}" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+      </video>
+
+      <h3 style="margin-top:1.5rem;">Estrutura do Vídeo:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Frame Rate (FPS):</strong> Imagens por segundo
+          <ul style="margin-top:0.5rem;">
+            <li>24 fps - Cinema</li>
+            <li>30 fps - Televisão (NTSC)</li>
+            <li>25 fps - Televisão (PAL)</li>
+            <li>60 fps - Vídeo de alta velocidade/gaming</li>
+          </ul>
+        </li>
+        <li style="margin-top:0.75rem;"><strong>Resolução:</strong> Tamanho da imagem
+          <ul style="margin-top:0.5rem;">
+            <li>HD - 1920x1080</li>
+            <li>4K - 3840x2160</li>
+            <li>8K - 7680x4320</li>
+          </ul>
+        </li>
+        <li style="margin-top:0.75rem;"><strong>Bitrate:</strong> Quantidade de dados por segundo (afeta qualidade e tamanho)</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem;">Codecs Comuns:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Codec</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Container</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Compatibilidade</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>H.264</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">MP4</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Universal</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>VP8/VP9</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">WebM</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Web moderno</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>HEVC (H.265)</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">MP4, MKV</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Novo, melhor compressão</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Na Animação:</h3>
+      <div style="background-color:#f0f4ff; padding:1.5rem; border-radius:var(--radius); border-left:4px solid #2563eb; margin-top:1rem;">
+        <p style="margin:0;">Vídeo é animação em sua forma FINAL! Combina imagens, áudio e efeitos. É o resultado da integração de todas as mídias anteriores em uma experiência audiovisual completa. Toda a cinematografia é vídeo digital!</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Processo de Produção:</h3>
+      <ol style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Captação:</strong> Gravação de video/imagens</li>
+        <li><strong>Edição:</strong> Corte e organização de cenas</li>
+        <li><strong>Colorização:</strong> Ajuste de cores e tons</li>
+        <li><strong>Efeitos Visuais:</strong> Adição de VFX</li>
+        <li><strong>Som:</strong> Mixagem de áudio</li>
+        <li><strong>Exportação:</strong> Rendering em formato final</li>
+      </ol>
+
+      <h3 style="margin-top:1.5rem;">Aplicações Práticas:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>🎬 Filmes e séries</li>
+        <li>📺 Conteúdo de streaming</li>
+        <li>📱 Vídeos para redes sociais</li>
+        <li>🎓 Vídeos educacionais</li>
+        <li>🎮 Cinemáticas de jogos</li>
+      </ul>
+    </div>
+  </div>
+
+  {% elif media_type == 'gif' %}
+  <div class="card mt-6">
+    <div class="card-header">
+      <h1 class="card-title">⚡ Animação (GIF)</h1>
+      <p class="card-description">Imagem Animada - Movimento Simples</p>
+    </div>
+    <div class="card-content">
+      <img src="{{ url_for('static', filename='files/robocop.gif') }}" 
+           alt="Animação GIF" 
+           style="width:100%; max-height:400px; object-fit:cover; border-radius:var(--radius); margin-bottom:1.5rem;">
+      
+      <h2>O que é um GIF Animado?</h2>
+      <p>GIF (Graphics Interchange Format) é um formato de imagem que pode armazenar múltiplas imagens (frames) que se repetem em sequência, criando movimento. É a forma MAIS SIMPLES de animação digital!</p>
+
+      <h3 style="margin-top:1.5rem;">Características:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li><strong>Cores:</strong> Suporta até 256 cores (8-bit)</li>
+        <li><strong>Transparência:</strong> Suporta fundo transparente</li>
+        <li><strong>Sem Áudio:</strong> Apenas imagem, sem som</li>
+        <li><strong>Loop:</strong> Repete indefinidamente ou número específico de vezes</li>
+        <li><strong>Tamanho:</strong> Arquivo pequeno, ideal para web</li>
+        <li><strong>Compatibilidade:</strong> Todos os navegadores suportam</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem;">Como Funciona:</h3>
+      <ol style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>GIF armazena múltiplas imagens matriciais</li>
+        <li>Cada imagem tem um delay (tempo de exibição)</li>
+        <li>Quando reproduzido, mostra uma imagem por vez</li>
+        <li>Reprodução rápida cria a ilusão de movimento</li>
+      </ol>
+
+      <h3 style="margin-top:1.5rem;">GIF vs. Vídeo:</h3>
+      <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background-color:var(--muted);">
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Aspecto</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">GIF</th>
+          <th style="padding:0.75rem; text-align:left; border:1px solid var(--border);">Vídeo (MP4)</th>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Cores</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">256 máximo</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">16 milhões+</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Áudio</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Não suporta</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Suporta</td>
+        </tr>
+        <tr>
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Tamanho</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Pequeno</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Grande</td>
+        </tr>
+        <tr style="background-color:var(--muted);">
+          <td style="padding:0.75rem; border:1px solid var(--border);"><strong>Qualidade</strong></td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Básica</td>
+          <td style="padding:0.75rem; border:1px solid var(--border);">Alta</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:1.5rem;">Na Animação:</h3>
+      <div style="background-color:#ffe6f0; padding:1.5rem; border-radius:var(--radius); border-left:4px solid var(--destructive); margin-top:1rem;">
+        <p style="margin:0;">GIF é a forma MAIS SIMPLES de animação! Cada quadro é uma imagem matricial. Quando reproduzidos em sequência, criam movimento. É o conceito fundamental de TODA animação digital! Muitas animações começam como GIF e são depois convertidas para vídeo.</p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Como Criar um GIF:</h3>
+      <ol style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>Criar ou importar múltiplas imagens</li>
+        <li>Organizar na sequência desejada</li>
+        <li>Definir delay para cada frame (geralmente 100-200ms)</li>
+        <li>Exportar como GIF</li>
+        <li>Otimizar tamanho do arquivo</li>
+      </ol>
+
+      <h3 style="margin-top:1.5rem;">Aplicações Práticas:</h3>
+      <ul style="margin-left:1.5rem; color:var(--muted-foreground);">
+        <li>📱 Animações em redes sociais</li>
+        <li>🎨 Ícones animados</li>
+        <li>📊 Gráficos animados</li>
+        <li>🎬 Cenas de ação curtas</li>
+        <li>✨ Efeitos decorativos web</li>
+      </ul>
+    </div>
+  </div>
+
+  {% endif %}
+
+  <div style="margin-top:2rem; padding:1.5rem; background-color:var(--muted); border-radius:var(--radius); text-align:center;">
+    <a href="{{ url_for('home') }}" class="btn btn-primary">← Voltar para Home</a>
+  </div>
+</div>
+
+{% endblock %}
